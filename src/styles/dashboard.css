@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base { * { box-sizing: border-box; } }
+
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar { width: 4px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: #fdba74; border-radius: 9999px; }
+}
+
+@keyframes particleBurst {
+  0%   { transform: translate(0,0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--tx),var(--ty)) scale(0); opacity: 0; }
+}
+.particle { animation: particleBurst 0.9s ease-out forwards; }
+
+@keyframes textReveal {
+  0%   { opacity: 0; letter-spacing: 0.5em; transform: scale(0.8); }
+  100% { opacity: 1; letter-spacing: normal; transform: scale(1); }
+}
+.eagle-reveal { animation: textReveal 0.8s cubic-bezier(0.16,1,0.3,1) forwards; }

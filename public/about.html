@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eagle — About Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple: #7c3aed;
+      --purple-light: #a855f7;
+      --purple-pale: #c084fc;
+      --purple-faint: rgba(124,58,237,0.12);
+      --purple-glow: rgba(124,58,237,0.4);
+      --bg: #0a0412;
+      --bg2: #0d0520;
+      --text: #ffffff;
+      --text-dim: rgba(255,255,255,0.45);
+      --text-muted: rgba(255,255,255,0.25);
+      --glass-bg: rgba(255,255,255,0.05);
+      --glass-border: rgba(255,255,255,0.08);
+      --purple-glass: rgba(124,58,237,0.08);
+      --purple-border: rgba(124,58,237,0.22);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 3px; }
+
+    /* ── UTILITIES ── */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+    }
+    .glass-purple {
+      background: var(--purple-faint);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--purple-border);
+    }
+    .grad-text {
+      background: linear-gradient(135deg, #c084fc, #7c3aed, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .grad-text-bright {
+      background: linear-gradient(135deg, #f0e6ff, #d8b4fe, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 24px rgba(192,132,252,0.45));
+    }
+    .grad-text-soft {
+      background: linear-gradient(135deg, #ffffff, #e9d5ff, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(10,4,18,0.85);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Sora', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: rgba(255,255,255,0.9);
+    }
+    .logo-icon {
+      width: 32px; height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700;
+      font-family: 'Sora', sans-serif;
+      color: white;
+      box-shadow: 0 0 16px rgba(124,58,237,0.35);
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-link {
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+      cursor: pointer;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: white; }
+    .nav-link.active { color: #c084fc; }
+    .dot-live {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #c084fc;
+      display: inline-block;
+      margin-right: 5px;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+    .btn-primary {
+      padding: 9px 20px;
+      border-radius: 11px;
+      font-family: 'Sora', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      color: white;
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(124,58,237,0.4);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 32px rgba(124,58,237,0.6);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      padding: 80px 48px 64px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 11px;
+      color: #c084fc;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+    .hero h1 .line1 {
+      color: #ffffff;
+      text-shadow: 0 0 50px rgba(255,255,255,0.18);
+    }
+    .hero-sub {
+      font-size: 15px;
+      color: var(--text-dim);
+      line-height: 1.75;
+      max-width: 580px;
+      margin: 0 auto 36px;
+    }
+    .hero-divider {
+      width: 64px; height: 2px;
+      background: linear-gradient(90deg, #7c3aed, #c084fc);
+      border-radius: 2px;
+      margin: 0 auto;
+    }
+
+    /* ── SEPARATOR ── */
+    .sep {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(124,58,237,0.25), transparent);
+      margin: 0 48px;
+    }
+
+    /* ── SECTIONS ── */
+    .section { padding: 56px 48px; }
+    .section-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 3.5px;
+      margin-bottom: 10px;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .section-h {
+      font-family: 'Sora', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      font-size: 14px;
+      color: var(--text-dim);
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 560px;
+    }
+
+    /* ── WHY GRID ── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .why-card {
+      border-radius: 20px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      background: var(--purple-glass);
+      border: 1px solid var(--glass-border);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .why-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(124,58,237,0.25);
+    }
+    .why-card-accent {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 2px;
+    }
+    .why-num {
+      font-family: 'Sora', sans-serif;
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .why-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .why-body {
+      font-size: 12px;
+      color: var(--text-dim);
+      line-height: 1.7;
+    }
+
+    /* ── ORIGIN BLOCK ── */
+    .origin-block {
+      border-radius: 22px;
+      padding: 32px 36px;
+      position: relative;
+      overflow: hidden;
+      background: rgba(124,58,237,0.07);
+      border: 1px solid var(--glass-border);
+    }
+    .origin-glow {
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,58,237,0.15), transparent);
+      pointer-events: none;
+    }
+    .origin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 10px;
+      color: #c084fc;
+      background: rgba(124,58,237,0.15);
+      border: 1px solid rgba(124,58,237,0.25);
+      margin-bottom: 20px;
+    }
+    .origin-para {
+      font-size: 14px;
+      color: rgba(255,255,255,0.62);
+      line-height: 1.85;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .origin-para:last-child { margin-bottom: 0; }
+    .origin-para em { color: #c084fc; font-style: normal; font-weight: 500; }
+    .origin-para strong { color: rgba(255,255,255,0.88); font-weight: 500; }
+
+    /* ── TEAM GRID ── */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .member-card {
+      border-radius: 20px;
+      padding: 24px 18px;
+      text-align: center;
+      background: var(--purple-glass);
+      border: 1px solid var(--glass-border);
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .member-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(124,58,237,0.3);
+      box-shadow: 0 12px 36px rgba(124,58,237,0.15);
+    }
+    .avatar-ring {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Sora', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: white;
+      position: relative;
+    }
+    .avatar-ring::after {
+      content: '';
+      position: absolute;
+      inset: -2.5px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      z-index: -1;
+    }
+    .member-name {
+      font-family: 'Sora', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .member-role {
+      font-size: 11px;
+      color: #a855f7;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+    .member-bio {
+      font-size: 11px;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.65;
+    }
+    .member-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 9px;
+      margin-top: 10px;
+      background: rgba(124,58,237,0.15);
+      color: #c084fc;
+      border: 1px solid rgba(124,58,237,0.22);
+    }
+
+    /* ── VALUES GRID ── */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .value-card {
+      border-radius: 18px;
+      padding: 22px;
+      background: rgba(124,58,237,0.07);
+      border: 1px solid var(--glass-border);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .value-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(124,58,237,0.22);
+    }
+    .value-icon {
+      width: 38px; height: 38px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(124,58,237,0.3), rgba(168,85,247,0.2));
+      border: 1px solid rgba(124,58,237,0.28);
+    }
+    .value-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .value-body {
+      font-size: 12px;
+      color: rgba(255,255,255,0.42);
+      line-height: 1.65;
+    }
+
+    /* ── MANIFESTO ── */
+    .manifesto {
+      margin: 0 48px 56px;
+      border-radius: 22px;
+      padding: 48px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: rgba(124,58,237,0.07);
+      border: 1px solid var(--glass-border);
+    }
+    .manifesto-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(124,58,237,0.18), transparent 65%);
+      pointer-events: none;
+    }
+    .manifesto-eyebrow {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 3.5px;
+      margin-bottom: 14px;
+    }
+    .manifesto h2 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+    .manifesto p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.85;
+      max-width: 520px;
+      margin: 0 auto 28px;
+      position: relative;
+      z-index: 1;
+    }
+    .manifesto .btn-primary {
+      padding: 14px 32px;
+      border-radius: 14px;
+      font-size: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 24px 48px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      background: rgba(15,8,30,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: 'Sora', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      opacity: 0.6;
+    }
+    .footer-copy {
+      font-size: 11px;
+      color: rgba(255,255,255,0.2);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up {
+      opacity: 0;
+      animation: fadeUp 0.65s ease forwards;
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.5s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .hero, .section { padding-left: 24px; padding-right: 24px; }
+      .sep { margin: 0 24px; }
+      .manifesto { margin: 0 24px 48px; }
+      footer { padding: 20px 24px; flex-direction: column; gap: 10px; text-align: center; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .values-grid { grid-template-columns: 1fr; }
+      nav .nav-links .nav-link { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">
+      <div class="logo-icon">E</div>
+      Eagle
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="#">Home</a>
+      <a class="nav-link" href="#">Features</a>
+      <a class="nav-link active" href="#"><span class="dot-live"></span>About</a>
+      <button class="btn-primary">Login</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-blob" style="width:420px;height:420px;top:-110px;left:50%;transform:translateX(-50%);background:radial-gradient(circle,rgba(168,85,247,0.22),transparent)"></div>
+    <div class="hero-blob" style="width:220px;height:220px;top:55%;left:6%;background:radial-gradient(circle,rgba(168,85,247,0.1),transparent)"></div>
+    <div class="hero-blob" style="width:200px;height:200px;top:40%;right:6%;background:radial-gradient(circle,rgba(109,40,217,0.1),transparent)"></div>
+
+    <div class="eyebrow glass-purple fade-up">
+      <span class="dot-live"></span>
+      Our story
+    </div>
+    <h1 class="fade-up delay-1">
+      <span class="line1">We built Eagle because</span><br>
+      <span class="grad-text-bright">we were tired too.</span>
+    </h1>
+    <p class="hero-sub fade-up delay-2">
+      Four Computer Engineering students. One shared frustration. A belief that technology should clear the path — not add to the noise. This is why Eagle exists.
+    </p>
+    <div class="hero-divider fade-up delay-3"></div>
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- WHY WE BUILT THIS -->
+  <section class="section">
+    <p class="section-label fade-up">Why we built this</p>
+    <h2 class="section-h fade-up delay-1">The problem we <span class="grad-text">lived every day</span></h2>
+    <p class="section-sub fade-up delay-2">We weren't lazy. We were overwhelmed. There's a difference — and no tool seemed to understand that.</p>
+
+    <div class="why-grid">
+      <div class="why-card fade-up delay-1">
+        <div class="why-card-accent" style="background:linear-gradient(90deg,#7c3aed,#a855f7)"></div>
+        <div class="why-num grad-text">01</div>
+        <div class="why-title">Calendars don't think</div>
+        <div class="why-body">Every scheduling app we tried dumped tasks on us and called it "planning." They stored our commitments but never helped us actually prioritize or protect our energy.</div>
+      </div>
+      <div class="why-card fade-up delay-2">
+        <div class="why-card-accent" style="background:linear-gradient(90deg,#a855f7,#c084fc)"></div>
+        <div class="why-num grad-text">02</div>
+        <div class="why-title">Reminders became noise</div>
+        <div class="why-body">We'd dismiss 20 notifications before 9am. Tools that remind you of everything remind you of nothing. We needed something that understood context, not just timestamps.</div>
+      </div>
+      <div class="why-card fade-up delay-3">
+        <div class="why-card-accent" style="background:linear-gradient(90deg,#6d28d9,#7c3aed)"></div>
+        <div class="why-num grad-text">03</div>
+        <div class="why-title">Procrastination isn't weakness</div>
+        <div class="why-body">We realised most procrastination is actually unclear priorities or missing energy — not laziness. Eagle is built on that insight: fix the system, and focus follows naturally.</div>
+      </div>
+      <div class="why-card fade-up delay-4">
+        <div class="why-card-accent" style="background:linear-gradient(90deg,#c084fc,#e9d5ff)"></div>
+        <div class="why-num grad-text">04</div>
+        <div class="why-title">We wanted something calm</div>
+        <div class="why-body">Productivity apps felt like dashboards in fighter jets. We wanted the feeling of a clear morning desk — everything in its place, next action obvious, mind free to focus.</div>
+      </div>
+    </div>
+
+    <div class="origin-block fade-up delay-2">
+      <div class="origin-glow"></div>
+      <div class="origin-badge">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1l1.2 2.6L9 4.1 7 6.1l.5 2.9L5 7.6 2.5 9l.5-2.9L1 4.1l2.8-.5L5 1z" stroke="#c084fc" stroke-width="1" stroke-linejoin="round"/></svg>
+        How it started
+      </div>
+      <p class="origin-para">We are a group of <em>Computer Engineering students</em> working together on a programming project to build a practical and meaningful solution.</p>
+      <p class="origin-para">As part of our <strong>academic curriculum</strong>, we were asked to develop a project that not only demonstrates our technical skills but also solves a real-life problem. After brainstorming various ideas over the course of two days, each team member contributed suggestions based on <em>personal experiences and daily challenges</em>.</p>
+      <p class="origin-para">Among all the ideas discussed, we found the concept of a <em>Task Manager website</em> to be the most relatable and impactful. As students, we often struggle with planning our day, organizing tasks, and maintaining productivity. This <strong>shared challenge</strong> inspired us to create a solution that helps manage tasks efficiently and stay organized.</p>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- BELIEFS -->
+  <section class="section">
+    <p class="section-label fade-up">What we believe</p>
+    <h2 class="section-h fade-up delay-1">Our <span class="grad-text">north star</span> principles</h2>
+    <p class="section-sub fade-up delay-2">Not a mission statement. Just the things we refuse to compromise on — no matter how fast we grow.</p>
+
+    <div class="values-grid">
+      <div class="value-card fade-up delay-1">
+        <div class="value-icon">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5" stroke="#c084fc" stroke-width="1.5"/><path d="M8 5v3l2 1.5" stroke="#c084fc" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="value-title">Time is not a resource — it's your life</div>
+        <div class="value-body">We treat every minute in Eagle as genuinely precious. No dark patterns. No engagement traps. Eagle should give you time back, not consume it.</div>
+      </div>
+      <div class="value-card fade-up delay-2">
+        <div class="value-icon">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M3 8l3 3 7-6" stroke="#c084fc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="value-title">Simplicity is the only true sophistication</div>
+        <div class="value-body">Every feature has to earn its place. We cut more than we add. If it doesn't make you more focused or more free, it doesn't ship.</div>
+      </div>
+      <div class="value-card fade-up delay-3">
+        <div class="value-icon">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M8 2l1.5 3.5 3.5.5-2.5 2.5.5 3.5L8 10.5l-3 1.5.5-3.5L3 6l3.5-.5L8 2z" stroke="#c084fc" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="value-title">Calm is a feature</div>
+        <div class="value-body">Urgency has been weaponised by software for too long. Eagle is deliberately tranquil — the interface should feel like a quiet room, not a notification centre.</div>
+      </div>
+      <div class="value-card fade-up delay-1">
+        <div class="value-icon">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M2 8a6 6 0 0 1 12 0" stroke="#c084fc" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="8" r="1.5" fill="#c084fc"/></svg>
+        </div>
+        <div class="value-title">AI should serve people, not replace them</div>
+        <div class="value-body">Our scheduling AI suggests — you decide. Eagle's intelligence is a compass, not a captain. You stay in control of your time.</div>
+      </div>
+      <div class="value-card fade-up delay-2">
+        <div class="value-icon">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1.5" stroke="#c084fc" stroke-width="1.3"/><rect x="9" y="2" width="5" height="5" rx="1.5" stroke="#c084fc" stroke-width="1.3"/><rect x="2" y="9" width="5" height="5" rx="1.5" stroke="#c084fc" stroke-width="1.3"/><rect x="9" y="9" width="5" height="5" rx="1.5" stroke="#c084fc" stroke-width="1.3" opacity=".4"/></svg>
+        </div>
+        <div class="value-title">Build for the long run, not the launch</div>
+        <div class="value-body">Eagle should be better on your 1000th day than your first. That means building habits, not dependency. We win when you no longer feel overwhelmed.</div>
+      </div>
+      <div class="value-card fade-up delay-3">
+        <div class="value-icon">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M8 3c2.8 0 5 2.2 5 5s-2.2 5-5 5-5-2.2-5-5" stroke="#c084fc" stroke-width="1.5" stroke-linecap="round"/><path d="M3.5 5.5l-.5-2.5-2 1" stroke="#c084fc" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="value-title">Honest by default</div>
+        <div class="value-body">Your data is yours. We don't sell it, we don't manipulate you with it. Eagle's insights exist to help you — full stop.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <div class="manifesto fade-up">
+    <div class="manifesto-glow"></div>
+    <p class="manifesto-eyebrow">Our manifesto</p>
+    <h2>We believe you are not behind.<br><span class="grad-text-soft">You just need a better system.</span></h2>
+    <p>The world keeps telling you to do more, move faster, sleep less. We think the opposite. Do the right things, with full presence, at the right time. Eagle is built to make that possible — for students, for professionals, for anyone who wants their days to mean something.</p>
+    <button class="btn-primary">Start soaring with Eagle</button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <div class="logo-icon" style="width:26px;height:26px;font-size:11px">E</div>
+      Eagle
+    </div>
+    <p class="footer-copy">© 2025 Eagle</p>
+  </footer>
+
+  <script>
+    // Intersection Observer for fade-up animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(el => {
+      el.style.transition = 'opacity 0.65s ease, transform 0.65s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
