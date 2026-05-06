@@ -2,8 +2,6 @@ import { useState } from "react";
 import { useInView } from "../hooks/useInView";
 import { Dots } from "./shared";
 
-// ── KickStart ─────────────────────────────────────────────────────────────────
-
 export function KickStart() {
   const [ref, vis] = useInView(0.3);
   return (
@@ -73,8 +71,6 @@ export function KickStart() {
   );
 }
 
-// ── Categories ────────────────────────────────────────────────────────────────
-
 const CATEGORIES = [
   { icon:"💼", title:"Work",       desc:"Stay on top of your professional goals" },
   { icon:"🎓", title:"Student",    desc:"Optimize your academic routines" },
@@ -100,7 +96,6 @@ export function Categories() {
         </h2>
         <p style={{ color:"var(--text-soft)",fontSize:15,marginTop:12 }}>Choose your path and let Eagle customize your experience</p>
       </div>
-
       <div style={{ display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:20 }}>
         {CATEGORIES.map((cat, i) => (
           <div
@@ -124,8 +119,6 @@ export function Categories() {
   );
 }
 
-// ── Footer ────────────────────────────────────────────────────────────────────
-
 export function Footer() {
   const [hovered, setHovered] = useState(false);
 
@@ -135,16 +128,14 @@ export function Footer() {
         background: "linear-gradient(135deg,#E8D5F9 0%,#C4B5FD 50%,#8B5CF6 100%)",
         padding: "60px 80px 36px",
         position: "relative",
-        overflow: "hidden",
+        overflow: "visible",
       }}
     >
       <div style={{ position:"absolute",inset:0,background:"radial-gradient(ellipse at 80% 50%,rgba(255,255,255,.15),transparent)",pointerEvents:"none" }}/>
       <div style={{ maxWidth:1100,margin:"0 auto",position:"relative" }}>
 
-        {/* Top row: logo + nav links */}
         <div style={{ display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:48 }}>
 
-          {/* Logo + tooltip */}
           <div
             style={{ position:"relative" }}
             onMouseEnter={() => setHovered(true)}
@@ -158,7 +149,6 @@ export function Footer() {
                 EAGLE
               </span>
             </div>
-            {/* Tooltip */}
             <div
               style={{
                 position:"absolute",bottom:"calc(100% + 12px)",left:0,
@@ -177,20 +167,20 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Nav links */}
           <div style={{ display:"flex",gap:36 }}>
-            {["About Us","Contact","Features","Inspiration"].map((link) => (
+            {["About Us","Features","Inspiration"].map((link) => (
               <button key={link} className="ftrl">{link}</button>
             ))}
           </div>
+
         </div>
 
-        {/* Bottom: copyright */}
         <div style={{ borderTop:"1px solid rgba(255,255,255,.2)",paddingTop:24,textAlign:"center" }}>
           <p style={{ fontSize:13,color:"rgba(255,255,255,.65)",letterSpacing:".02em" }}>
             © 2026 Eagle. Designed to elevate your productivity.
           </p>
         </div>
+
       </div>
     </footer>
   );

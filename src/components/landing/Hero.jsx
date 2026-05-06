@@ -48,16 +48,6 @@ export default function Hero({ onLogin }) {
               </button>
               <span style={{ fontSize:13,color:"var(--text-soft)" }}>Free forever · No credit card</span>
             </div>
-
-            {/* Stats row */}
-            <div style={{ display:"flex",gap:32,marginTop:48,animation:"fadeUp .8s .9s ease both",opacity:0 }}>
-              {[["24K+","Active Users"],["98%","Satisfaction"],["4.9★","App Rating"]].map(([value,label]) => (
-                <div key={label}>
-                  <div style={{ fontSize:22,fontWeight:700,color:"var(--purple)",fontFamily:"'Cormorant Garamond',serif" }}>{value}</div>
-                  <div style={{ fontSize:12,color:"var(--text-soft)",marginTop:2 }}>{label}</div>
-                </div>
-              ))}
-            </div>
           </div>
 
           {/* Right — dashboard card */}
