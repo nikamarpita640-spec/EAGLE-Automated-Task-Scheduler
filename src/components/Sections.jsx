@@ -165,6 +165,7 @@ export function Footer() {
                 Their ability to soar high above the earth links them to the sky, symbolizing liberation, spirit, and soul.
               </span>
             </div>
+            
           </div>
 
           <div style={{ display:"flex",gap:36 }}>
