@@ -34,7 +34,4 @@ npm run dev
 - Mobile application
 - Team collaboration
 
-## 👩‍💻 Author
 
-**Arpita Nikam**  
-Computer Engineering Student
